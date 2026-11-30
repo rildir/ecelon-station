@@ -37,6 +37,13 @@ test("demo seed creates eight ERP projects with full teams and a linked document
   assert.equal(c.stats.total, 10);
 });
 
+test("JS Study reports no content on a fresh install, then content once a pack is imported", async () => {
+  assert.deepEqual(await api("/api/study/status"), { hasContent: false });
+  const r = await api("/api/study/import", { pack: { topics: [{ id: "t1", title: "Arrays", status: "yeni" }] } });
+  assert.equal(r.ok, true);
+  assert.deepEqual(await api("/api/study/status"), { hasContent: true });
+});
+
 test("extract → compare → verify leaves one verified, one failed and one out-of-scope item awaiting approval", async () => {
   const agents = await api("/api/agents");
   const team = agents.find((a) => a.name === "aurora-stock" && a.role === "dev").id;
