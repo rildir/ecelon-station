@@ -266,9 +266,14 @@ $("#btn-practice").onclick = () => practiceUI.open();
 // JS Study: questions, coding tasks and notes; its content and progress are kept in data/study.json
 const studyUI = createStudy({ api, toast, confirmBox, onOpen: () => { station.pause(true); closePops(); }, onClose: () => { station.pause(false); } });
 $("#btn-study").onclick = () => studyUI.open();
-// JS Study is parked while the station itself is being readied for release: its button stays out of the top bar unless
-// it is switched on for this browser (open the page once with ?study=1; ?study=0 switches it off again).
-{ const q = new URLSearchParams(location.search).get("study"); if (q === "1" || q === "0") lsSet("ecelon.study", q); $("#btn-study").hidden = lsGet("ecelon.study", "0") !== "1"; }
+// The JS Study button shows on its own once this computer has study content (a pack was imported), so a fresh install
+// does not show an empty room. ?study=1 / ?study=0 forces it on / off for this browser.
+{
+  const q = new URLSearchParams(location.search).get("study"); if (q === "1" || q === "0") lsSet("ecelon.study", q);
+  const pref = lsGet("ecelon.study", ""), btn = $("#btn-study");
+  btn.hidden = pref !== "1";
+  if (pref === "") api("/api/study/status").then((s) => { if (s?.hasContent) btn.hidden = false; }).catch(() => {});
+}
 let tasksSeq = 0;
 async function renderTasksBadge(a = current()) {
   if (!a) return; const seq = ++tasksSeq;
