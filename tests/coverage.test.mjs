@@ -8,7 +8,7 @@ const cov = await import("../server/coverage.js");
 const reqs = await import("../server/requirements.js");
 const TEAM = "c1";
 test.after(() => rm(DATA));
-const DOC = fs.readFileSync("demo/docs/Inventory Module - Analysis v3.md", "utf8");
+const DOC = fs.readFileSync("demo/docs/en/Stock Module - Analysis v3.md", "utf8");
 
 test("segment() turns headings, list items, table rows and numbered rules into sections", () => {
   const segs = cov.segment(DOC);
