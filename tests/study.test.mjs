@@ -226,3 +226,18 @@ test("taking a topic test again brings the questions not seen yet, then the miss
   assert.equal(third[5].id, first[3].id); // then the one got wrong
   assert.deepEqual(third.slice(6).map((q) => q.id), first.filter((_, i) => i !== 3).slice(0, 4).map((q) => q.id)); // then the oldest
 });
+
+test("the tutor's Markdown: code fences, inline code, lists, and nothing else becomes markup", async () => {
+  const { renderTutorText } = await import("../public/study-core.js");
+  const box = (c) => `[CODE:${c}]`;
+  const html = renderTutorText("Kural: `&&` solda **false** görürse durur.\n\n1. `sayac` 0.\n2. `c` 1 olur.\n\n```js\nlet n = 0;\nconst x = true || ++n;\n```\n\n- bir\n- iki", box);
+  assert.match(html, /<p>Kural: <code>&amp;&amp;<\/code> solda <b>false<\/b> görürse durur\.<\/p>/);
+  assert.match(html, /<ol><li><code>sayac<\/code> 0\.<\/li><li><code>c<\/code> 1 olur\.<\/li><\/ol>/);
+  assert.ok(html.includes("[CODE:let n = 0;\nconst x = true || ++n;]"));
+  assert.match(html, /<ul><li>bir<\/li><li>iki<\/li><\/ul>/);
+  assert.ok(!html.includes("```"));
+  // HTML in the tutor's text stays text
+  assert.equal(renderTutorText("<img src=x onerror=alert(1)>"), "<p>&lt;img src=x onerror=alert(1)&gt;</p>");
+  // a fence the tutor never closed still becomes code
+  assert.ok(renderTutorText("bak:\n```\nconsole.log(1)", box).endsWith("[CODE:console.log(1)]"));
+});

@@ -83,7 +83,7 @@ export function createStudy(ctx) {
   const copy = async (text, ok) => { try { await navigator.clipboard.writeText(text); ctx.toast(ok, "ok"); } catch { ctx.toast(t("Could not copy"), "bad"); } };
   const nice = (d) => new Date(d).toLocaleDateString(loc(), { day: "numeric", month: "short" });
   // the tutor (study-tutor.js): conversations are drawn there; a plain question with a busy button is asked here
-  const tutorUI = createTutor({ api: ctx.api, toast: ctx.toast, lang: () => (loc().startsWith("tr") ? "tr" : "en") });
+  const tutorUI = createTutor({ api: ctx.api, toast: ctx.toast, lang: () => (loc().startsWith("tr") ? "tr" : "en"), codeBlock });
   async function askWith(btn, body) {
     const label = btn.textContent; btn.disabled = true; btn.textContent = t("The tutor is thinking…");
     try { return await tutorUI.ask(body); } finally { btn.disabled = false; btn.textContent = label; }
@@ -401,7 +401,7 @@ export function createStudy(ctx) {
   });
   root.addEventListener("keydown", (e) => {
     learn.keydown(e);
-    if (e.key === "Escape" && e.target.closest?.(".st-ask, .st-edit")) { e.stopPropagation(); e.target.blur(); } // Esc leaves the field, not the room
+    if (e.key === "Escape" && e.target.closest?.(".st-ask, .st-edit, .st-t-form")) { e.stopPropagation(); e.target.blur(); } // Esc leaves the field, not the room
   });
   root.addEventListener("input", (e) => {
     learn.input(e);

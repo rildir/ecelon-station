@@ -328,3 +328,34 @@ export function judgeProblem(tests, lines, timedOut = false) {
   const errors = own.filter((l) => l.kind === "error" || l.kind === "throw").map((l) => l.text);
   return { rows, passed: rows.filter((r) => r.ok).length, total: rows.length, ok: rows.length > 0 && rows.every((r) => r.ok), ran: Array.isArray(got), timedOut, errors, output: own.filter((l) => l.kind === "log" || l.kind === "info" || l.kind === "warn").map((l) => l.text) };
 }
+
+// The tutor writes a little Markdown: code fences, `inline code`, **bold** and numbered or bulleted lists.
+// Everything is escaped first; only these few shapes become markup.
+const escMd = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export function inlineMd(s) {
+  return escMd(s)
+    .replace(/`([^`\n]+)`/g, (_, c) => `<code>${c}</code>`)
+    .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+}
+function blocks(text) {
+  return text.split(/\n{2,}/).map((b) => b.replace(/^\n+|\n+$/g, "")).filter((b) => b.trim()).map((b) => {
+    const lines = b.split("\n");
+    if (lines.every((l) => /^\s*\d+[.)]\s+/.test(l))) return `<ol>${lines.map((l) => `<li>${inlineMd(l.replace(/^\s*\d+[.)]\s+/, ""))}</li>`).join("")}</ol>`;
+    if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inlineMd(l.replace(/^\s*[-*•]\s+/, ""))}</li>`).join("")}</ul>`;
+    const h = /^#{1,4}\s+(.+)$/.exec(lines[0]);
+    if (h && lines.length === 1) return `<h5>${inlineMd(h[1])}</h5>`;
+    return `<p>${lines.map((l) => inlineMd(l)).join("<br>")}</p>`;
+  }).join("");
+}
+export function renderTutorText(text, codeBlock) {
+  const src = String(text ?? "").replace(/\r\n?/g, "\n");
+  let html = "", at = 0;
+  const fence = /```[\w+-]*[^\S\n]*\n?([\s\S]*?)(?:```|$)/g; // an unclosed fence runs to the end
+  for (const m of src.matchAll(fence)) {
+    html += blocks(src.slice(at, m.index));
+    const code = m[1].replace(/\n+$/, "");
+    if (code.trim()) html += codeBlock ? codeBlock(code) : `<pre><code>${escMd(code)}</code></pre>`;
+    at = m.index + m[0].length;
+  }
+  return html + blocks(src.slice(at));
+}

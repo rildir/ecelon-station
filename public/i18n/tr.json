@@ -2152,5 +2152,9 @@
   "Give the team a job": "Ekibe bir iş ver",
   "Add an endpoint for the low stock warning": "Minimum stok uyarısı için bir uç nokta ekle",
   "An example request is in the message box. Press Enter to send it.": "Mesaj kutusuna örnek bir istek yazıldı. Göndermek için Enter'a bas.",
-  "Allowed": "İzin verildi"
+  "Allowed": "İzin verildi",
+  "Give me another example": "Başka bir örnek ver",
+  "Explain it more simply": "Daha basit anlat",
+  "Why does it work this way?": "Neden böyle çalışıyor?",
+  "Ask something about this answer": "Bu cevapla ilgili bir şey sor"
 }
