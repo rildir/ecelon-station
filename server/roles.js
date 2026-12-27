@@ -18,7 +18,7 @@ export const ROLES = {
   dev: {
     get label() { return t("Developer"); }, order: 1,
     get desc() { return t("Writes and changes code. The only agent in the project that writes files."); },
-    model: "claude-sonnet-5-5", effort: "medium", permission: "acceptEdits",
+    model: "claude-sonnet-5-6", effort: "medium", permission: "acceptEdits",
     disallow: [], allow: GIT_READ,
     get note() {
       return t("Your role in the team: DEVELOPER. You are the only one who writes and changes code in the project.") + " " +
@@ -29,7 +29,7 @@ export const ROLES = {
   analyst: {
     get label() { return t("Analyst"); }, order: 0,
     get desc() { return t("Reads the analysis document; extracts requirements, gaps and a work list. Does not change files."); },
-    model: "claude-opus-5-5", effort: "high", permission: "acceptEdits",
+    model: "claude-opus-5-6", effort: "high", permission: "acceptEdits",
     disallow: [...EDIT_TOOLS, ...FS_CMDS], allow: GIT_READ, // read-only git (show/diff/log/status) so the analyst can tell which commit changed what
     get note() {
       return t("Your role in the team: ANALYST. You read the analysis documents in the document library and the existing code; you do not change files. The only commands you may run are read-only git commands (git show, git diff, git log, git status) to see exactly which commit changed what.") + " " +
@@ -41,7 +41,7 @@ export const ROLES = {
   tester: {
     get label() { return t("Tester"); }, order: 2,
     get desc() { return t("Runs the tests and the build, reports errors. Does not fix application code."); },
-    model: "claude-sonnet-5-5", effort: "medium", permission: "acceptEdits",
+    model: "claude-sonnet-5-6", effort: "medium", permission: "acceptEdits",
     disallow: [], allow: [...TEST_CMDS, ...GIT_READ],
     get note() {
       return t("Your role in the team: TESTER. You run the tests and the build and verify the changes. You DO NOT FIX application code; if needed you only write or update test files.") + " " +
@@ -52,7 +52,7 @@ export const ROLES = {
   reviewer: {
     get label() { return t("Reviewer"); }, order: 3,
     get desc() { return t("Reviews the changes: error risk, security, readability, conformance to the document. Does not change files."); },
-    model: "claude-opus-5-5", effort: "high", permission: "acceptEdits",
+    model: "claude-opus-5-6", effort: "high", permission: "acceptEdits",
     disallow: [...EDIT_TOOLS, ...FS_CMDS], allow: GIT_READ,
     get note() {
       return t("Your role in the team: REVIEWER. You review the latest changes (git diff, git log); you do not change files.") + " " +

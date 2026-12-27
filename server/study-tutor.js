@@ -3,7 +3,7 @@
 // new questions for a topic. This file only builds the prompts and reads the answers; it runs nothing. Questions the
 // model writes are never trusted as they come: the page runs each one in its sandbox and keeps it only when the real
 // output is one of the options (public/study.js).
-export const TUTOR_MODEL = "claude-sonnet-5-5";
+export const TUTOR_MODEL = "claude-sonnet-5-6";
 const cut = (s, n) => String(s ?? "").slice(0, n);
 const langName = (lang) => (lang === "tr" ? "Turkish" : "English");
 const about = (topic) => (topic ? `Topic: ${topic.title}\n` + (topic.lesson?.summary ? `What the lesson says: ${topic.lesson.summary}\n` : "") : "");
