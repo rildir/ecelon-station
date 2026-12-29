@@ -104,8 +104,8 @@ export function killTree(child) {
 }
 
 // The user can ask for a second model to be used when the chosen one is busy or unavailable (Settings in the usage
-// panel; data/prefs.json "fallback"). It is Sonnet 5.5 unless that is already the model in use.
-export const FALLBACK_MODEL = "claude-sonnet-5-5";
+// panel; data/prefs.json "fallback"). It is Sonnet 5.6 unless that is already the model in use.
+export const FALLBACK_MODEL = "claude-sonnet-5-6";
 export function fallbackFor(model) {
   try { if (JSON.parse(fs.readFileSync(dataPath("prefs.json"), "utf8")).fallback !== true) return null; } catch { return null; }
   return model && model !== FALLBACK_MODEL ? FALLBACK_MODEL : null;

@@ -12,7 +12,7 @@ const FILE = path.join(DATA_DIR, "agents.json");
 
 export const MODELS = [
   "sonnet", "opus", "fable", "haiku",                       // aliases: always the newest version
-  "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", // pinned versions
+  "claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5", // pinned versions
 ];
 // A full model name can also be given for (older) models not in the list
 const validModel = (m) => typeof m === "string" && /^[A-Za-z0-9][A-Za-z0-9._\-\[\]]{1,63}$/.test(m);
@@ -73,7 +73,7 @@ export function getAgent(id) {
   return load().find((a) => a.id === id) || null;
 }
 
-export function addAgent({ name, cwd, model = "claude-sonnet-5-5", effort = "medium", permission = "acceptEdits", solo = false, wt = null }) {
+export function addAgent({ name, cwd, model = "claude-sonnet-5-6", effort = "medium", permission = "acceptEdits", solo = false, wt = null }) {
   const list = load();
   if (!solo && list.some((a) => !a.solo && a.cwd === cwd)) throw new Error(t("There is already a project for this folder. To add a role to the team, open the project and use the + Role button."));
   if (!validModel(model)) throw new Error(t("Invalid model name."));

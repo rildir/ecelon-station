@@ -114,16 +114,17 @@ const PERMS = [
 // Like the picker in Claude chat: featured + "More models"
 const MODELS_MAIN = [
   ["claude-fable-5-2", "Fable 5.2", t("Hard reasoning and long agentic work")],
-  ["claude-opus-5-5", "Opus 5.5", t("Strong for long coding tasks")],
-  ["claude-sonnet-5-5", "Sonnet 5.5", t("Balance of speed and intelligence")],
+  ["claude-opus-5-6", "Opus 5.6", t("Strong for long coding tasks")],
+  ["claude-sonnet-5-6", "Sonnet 5.6", t("Balance of speed and intelligence")],
   ["claude-haiku-5-5", "Haiku 5.5", t("Fastest, for simple tasks")],
 ];
 const MODELS_MORE = [
+  ["claude-opus-5-5", "Opus 5.5"], ["claude-sonnet-5-5", "Sonnet 5.5"],
   ["claude-fable-5-1", "Fable 5.1"], ["claude-fable-5", "Fable 5"], ["claude-opus-5", "Opus 5"], ["claude-sonnet-5", "Sonnet 5"],
   ["claude-opus-4-8", "Opus 4.8"], ["claude-opus-4-7", "Opus 4.7"], ["claude-opus-4-6", "Opus 4.6"],
   ["claude-sonnet-4-6", "Sonnet 4.6"], ["claude-haiku-4-5-20251001", "Haiku 4.5"],
 ];
-const ALIAS = { sonnet: "claude-sonnet-5-5", opus: "claude-opus-5-5", fable: "claude-fable-5-2", haiku: "claude-haiku-5-5" };
+const ALIAS = { sonnet: "claude-sonnet-5-6", opus: "claude-opus-5-6", fable: "claude-fable-5-2", haiku: "claude-haiku-5-5" };
 const modelName = (id) => {
   const m = [...MODELS_MAIN, ...MODELS_MORE].find(([k]) => k === (ALIAS[id] || id));
   return m ? m[1] : id;
