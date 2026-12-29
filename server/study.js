@@ -42,6 +42,8 @@ const clean = {
 export function studyRouter() {
   const r = express.Router();
   r.get("/", (_req, res) => res.json(read()));
+  // whether this computer has study content: the page shows the JS Study button only then (a fresh install has none)
+  r.get("/status", (_req, res) => { const c = read().content; res.json({ hasContent: ["topics", "questions", "tasks", "problems"].some((k) => (c[k] || []).length > 0) }); });
 
   // a content pack: checked as a whole, then merged; a pack with any error changes nothing
   r.post("/import", (req, res) => {
